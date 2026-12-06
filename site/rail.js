@@ -37,19 +37,23 @@
       '<path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
     routes:
       '<circle cx="12" cy="12" r="2.6"/><path d="M12 9.4V5M14.3 13.3l3.9 2.4M9.7 13.3l-3.9 2.4"/>' +
-      '<circle cx="12" cy="3.6" r="1.4"/><circle cx="19.4" cy="16.4" r="1.4"/><circle cx="4.6" cy="16.4" r="1.4"/>'
+      '<circle cx="12" cy="3.6" r="1.4"/><circle cx="19.4" cy="16.4" r="1.4"/><circle cx="4.6" cy="16.4" r="1.4"/>',
+    /* A buffer stop at the end of two rails: where a London terminus ends the line. */
+    termini:
+      '<path d="M3 9.5h12M3 15.5h12"/><path d="M15 6.5v12"/><path d="M15 9.5h4.5v6H15"/><path d="M5.5 8v9M10 8v9"/>'
   };
 
   /* Adding a visualisation is one line here and nothing else. */
   var ITEMS = [
     { group: 'Visualisations' },
-    { id: 'passenger-hours', name: 'Passenger hours', href: '/passenger-hours', icon: 'hours' },
-    { id: 'tracks',          name: 'Track sections',  href: '/tracks',          icon: 'tracks' },
-    { id: 'routes',          name: 'Network diagrams', href: '/routes',         icon: 'routes' },
+    { id: 'passenger-hours', name: 'Passenger hours', short: 'Hours', href: '/passenger-hours', icon: 'hours' },
+    { id: 'tracks',          name: 'Track sections',  short: 'Tracks', href: '/tracks',          icon: 'tracks' },
+    { id: 'routes',          name: 'Network diagrams', short: 'Diagrams', href: '/routes',         icon: 'routes' },
+    { id: 'london-termini',  name: 'London termini',  short: 'Termini', href: '/london-termini',  icon: 'termini' },
     { group: 'Elsewhere' },
     { id: 'home', name: 'Home',        href: 'https://robbiea.co.uk',      icon: 'home', ext: true },
     { id: 'blog', name: 'Blog',        href: 'https://blog.robbiea.co.uk', icon: 'blog', ext: true },
-    { id: 'repo', name: 'The dataset', href: 'https://github.com/iiAnderson/uk-rail-open-data', icon: 'data', ext: true }
+    { id: 'repo', name: 'The dataset', short: 'Data', href: 'https://github.com/iiAnderson/uk-rail-open-data', icon: 'data', ext: true }
   ];
 
   var CSS = [
@@ -81,6 +85,7 @@
     '.rl-item svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;',
     '  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
     '.rl-item[aria-current] svg{color:var(--accent)}',
+    '.rl-item .rl-s{display:none}',
     '.rl-item span{font-size:12px;white-space:nowrap;opacity:0;transition:opacity .12s}',
 
     '.rl-foot{margin-top:auto;padding:12px 13px 14px;display:flex;flex-direction:column;gap:10px}',
@@ -125,6 +130,9 @@
     '    border-left:0;border-top:2px solid transparent;flex:1}',
     '  .rl-item[aria-current]{border-left-color:transparent;border-top-color:var(--accent)}',
     '  .rl-item span{opacity:1;font-size:9px;letter-spacing:.02em}',
+    // Seven entries share a phone's width, so the bar uses each one's short name.
+    '  .rl-item .rl-n{display:none}',
+    '  .rl-item .rl-s{display:inline}',
     '  .rl-foot{margin:0;padding:0 10px;flex-direction:row;align-items:center}',
     '  .rl-btn{width:auto;padding:6px 9px}',
     '  .rl-btn span{display:none}',
@@ -178,7 +186,8 @@
       html += '<a class="rl-item" href="' + it.href + '"' +
               (it.id === current ? ' aria-current="page"' : '') +
               (it.ext ? ' rel="noopener"' : '') + '>' +
-              svg(it.icon) + '<span>' + it.name + '</span></a>';
+              svg(it.icon) + '<span class="rl-n">' + it.name + '</span>' +
+              '<span class="rl-s">' + (it.short || it.name) + '</span></a>';
     });
     if (open) html += '</div>';
 

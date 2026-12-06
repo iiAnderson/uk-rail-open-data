@@ -69,7 +69,8 @@ echo "deployed to s3://$BUCKET/ (data/ left alone — the Lambdas own it; routes
 if [ -n "$DISTRIBUTION" ]; then
   ID=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" \
          --paths '/' '/passenger-hours' '/passenger-hours.html' \
-                 '/tracks' '/tracks.html' '/tracks/*' '/rail.js' \
+                 '/tracks' '/tracks.html' '/tracks/*' \
+                 '/london-termini' '/london-termini.html' '/rail.js' \
          --query 'Invalidation.Id' --output text)
   echo "invalidating $DISTRIBUTION ($ID)"
   aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$ID"
