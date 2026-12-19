@@ -39,6 +39,9 @@
       '<circle cx="12" cy="12" r="2.6"/><path d="M12 9.4V5M14.3 13.3l3.9 2.4M9.7 13.3l-3.9 2.4"/>' +
       '<circle cx="12" cy="3.6" r="1.4"/><circle cx="19.4" cy="16.4" r="1.4"/><circle cx="4.6" cy="16.4" r="1.4"/>',
     /* A buffer stop at the end of two rails: where a London terminus ends the line. */
+    /* Dots scattered either side of a rising line: usage measured against what the service predicts. */
+    usage:
+      '<path d="M4 19.5L20 4.5"/><circle cx="7.5" cy="9" r="1.4"/><circle cx="16" cy="16.5" r="1.4"/><circle cx="18" cy="10.5" r="1.4"/>',
     termini:
       '<path d="M3 9.5h12M3 15.5h12"/><path d="M15 6.5v12"/><path d="M15 9.5h4.5v6H15"/><path d="M5.5 8v9M10 8v9"/>'
   };
@@ -50,6 +53,7 @@
     { id: 'tracks',          name: 'Track sections',  short: 'Tracks', href: '/tracks',          icon: 'tracks' },
     { id: 'routes',          name: 'Network diagrams', short: 'Diagrams', href: '/routes',         icon: 'routes' },
     { id: 'london-termini',  name: 'London termini',  short: 'Termini', href: '/london-termini',  icon: 'termini' },
+    { id: 'station-usage',   name: 'Station usage',   short: 'Usage',   href: '/station-usage',   icon: 'usage' },
     { group: 'Elsewhere' },
     { id: 'home', name: 'Home',        href: 'https://robbiea.co.uk',      icon: 'home', ext: true },
     { id: 'blog', name: 'Blog',        href: 'https://blog.robbiea.co.uk', icon: 'blog', ext: true },
@@ -130,7 +134,7 @@
     '    border-left:0;border-top:2px solid transparent;flex:1}',
     '  .rl-item[aria-current]{border-left-color:transparent;border-top-color:var(--accent)}',
     '  .rl-item span{opacity:1;font-size:9px;letter-spacing:.02em}',
-    // Seven entries share a phone's width, so the bar uses each one's short name.
+    // Eight entries share a phone's width, so the bar uses each one's short name.
     '  .rl-item .rl-n{display:none}',
     '  .rl-item .rl-s{display:inline}',
     '  .rl-foot{margin:0;padding:0 10px;flex-direction:row;align-items:center}',

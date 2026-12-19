@@ -70,7 +70,8 @@ if [ -n "$DISTRIBUTION" ]; then
   ID=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" \
          --paths '/' '/passenger-hours' '/passenger-hours.html' \
                  '/tracks' '/tracks.html' '/tracks/*' \
-                 '/london-termini' '/london-termini.html' '/rail.js' \
+                 '/london-termini' '/london-termini.html' \
+                 '/station-usage' '/station-usage.html' '/rail.js' \
          --query 'Invalidation.Id' --output text)
   echo "invalidating $DISTRIBUTION ($ID)"
   aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$ID"
